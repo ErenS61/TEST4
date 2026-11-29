@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+  <head>
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" charset="utf-8" />
+    <title>Prix des Carburants</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" href="image/favicon.ico" sizes="32x32" type="image/x-icon" />
+    <link rel="icon" type="image/png" sizes="16x16" href="image/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="image/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="image/apple-touch-icon-180x180.png" />
+
+    <!--------------------------------------------------------------------------------------->
+    <!-------------------------------- Font Awesome icons ----------------------------------->
+    <!--------------------------------------------------------------------------------------->
+
+    <!-- CDN officiel -->
+
+    <!-- <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" /> -->
+
+    <!-- CDN GitHub WebAsset version 7.2.0 -->
+
+    <!-- <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/WebAsset/FontAwesome@pro/css/all.min.css" /> -->
+
+    <!-- CDN GitHub crc137 version 7.0.0 -->
+
+    <link rel="stylesheet" href="https://raw.coonlink.com/cloud/fontawesome/v7.0.0-rc.1/all.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/rizmyabdulla/fontawesome-pro@main/releases/v7.2.0/css/fontawesome.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/rizmyabdulla/fontawesome-pro@main/releases/v7.2.0/css/solid.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/rizmyabdulla/fontawesome-pro@main/releases/v7.2.0/css/regular.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/rizmyabdulla/fontawesome-pro@main/releases/v7.2.0/css/sharp-solid.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/rizmyabdulla/fontawesome-pro@main/releases/v7.2.0/css/sharp-regular.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/rizmyabdulla/fontawesome-pro@main/releases/v7.2.0/css/sharp-light.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/rizmyabdulla/fontawesome-pro@main/releases/v7.2.0/css/duotone.css" />
+
+    <!-- Additional Fontawesome Pro+ Icons for v7.2.0 -->
+
+    <!-- Sharp Duotone -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/rizmyabdulla/fontawesome-pro@main/releases/v7.2.0/css/sharp-duotone-solid.css" />
+    <!-- Chisel -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/rizmyabdulla/fontawesome-pro@main/releases/v7.2.0/css/chisel-regular.css" />
+    <!-- Etch -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/rizmyabdulla/fontawesome-pro@main/releases/v7.2.0/css/etch-solid.css" />
+    <!-- Graphite -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/rizmyabdulla/fontawesome-pro@main/releases/v7.2.0/css/graphite-thin.css" />
+    <!-- Jelly -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/rizmyabdulla/fontawesome-pro@main/releases/v7.2.0/css/jelly-regular.css" />
+    <!-- Notdog -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/rizmyabdulla/fontawesome-pro@main/releases/v7.2.0/css/notdog-solid.css" />
+    <!-- Slab -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/rizmyabdulla/fontawesome-pro@main/releases/v7.2.0/css/slab-regular.css" />
+    <!-- Thumb Print -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/rizmyabdulla/fontawesome-pro@main/releases/v7.2.0/css/thumbprint-light.css" />
+    <!-- Utility -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/rizmyabdulla/fontawesome-pro@main/releases/v7.2.0/css/utility-semibold.css" />
+    <!-- Whiteboard -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/rizmyabdulla/fontawesome-pro@main/releases/v7.2.0/css/whiteboard-semibold.css" />
+
+    <!--------------------------------------------------------------------------------------->
+    <!-------------------------------- Font Awesome icons ----------------------------------->
+    <!--------------------------------------------------------------------------------------->
+
+    <script
+      src="https://cdn.counter.dev/script.js"
+      data-id="a7ac3ce3-eda1-4655-a4d1-5eb64b0d593f"
+      data-utcoffset="1"></script>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  </head>
+  <body>
+    <div>
+      <h1 id="pageTitle">⛽ Prix Carburants</h1>
+      <div class="station-info" id="stationInfo"></div>
+      <div id="stationSelectorContainer"></div>
+      <div class="carburant-container" id="carburantContainer"></div>
+    </div>
+    <div class="footer">
+      Données mises à jour automatiquement par le gouvernement français. <br />
+      Les dates de mise à jour sont déclaratives et peuvent indiquer une mise à jour à venir.
+    </div>
+
+    <!-- Boutons flottants -->
+    <div class="floating-buttons">
+      <!-- Bouton principal en BAS -->
+      <button class="main-button" id="mainFloatingButton">
+        <i class="fa-solid fa-plus"></i>
+      </button>
+
+      <button class="refresh-button" onclick="refreshPage()">
+        <i class="fa-solid fa-rotate-right"></i>
+      </button>
+
+      <button class="favorite-button" onclick="toggleFavorite()" id="favoriteButton">
+        <i class="fa-solid fa-star"></i>
+      </button>
+
+      <button class="favorites-button" onclick="showFavorites()" id="favoritesButton">
+        <i class="fa-solid fa-gas-pump"></i>
+      </button>
+
+      <button class="map-button" onclick="showMap()">
+        <i class="fa-solid fa-map-location-dot"></i>
+      </button>
+
+      <button class="services-button" onclick="showServices()" id="servicesButton">
+        <i class="fa-solid fa-check"></i>
+      </button>
+
+      <button class="hours-button" onclick="showHours()" id="hoursButton">
+        <i class="fa-solid fa-clock"></i>
+      </button>
+    </div>
+
+    <script>
+      const script = document.createElement("script");
+      script.src = "stations.js?v=" + new Date().getTime();
+      script.onload = function () {
+        // Charger d'abord le fichier des services
+        const servicesScript = document.createElement("script");
+        servicesScript.src = "services.js";
+        servicesScript.onload = function () {
+          const script2 = document.createElement("script");
+          script2.src = "script.js";
+          document.body.appendChild(script2);
+        };
+        document.body.appendChild(servicesScript);
+      };
+      document.body.appendChild(script);
+    </script>
+  </body>
+</html>

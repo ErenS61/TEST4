@@ -1,0 +1,1234 @@
+/* ==================== STYLES DE BASE ==================== */
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: "Gotham", sans-serif;
+}
+
+@font-face {
+  font-family: "Gotham";
+  src: url("./fonts/Gotham-Book.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Gotham";
+  src: url("./fonts/Gotham-Bold.woff2") format("woff2");
+  font-weight: bold;
+  font-style: normal;
+}
+
+body {
+  background: #1a1a1a;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100vh;
+  text-align: center;
+  padding: 2rem 1rem;
+  box-sizing: border-box;
+}
+
+/* ==================== EN-TÊTE ET TITRE ==================== */
+h1 {
+  color: #00ffcc;
+  margin-bottom: 1rem;
+  font-size: 2.5rem;
+  text-shadow: 0 0 10px #00ffcc55;
+}
+
+.station-info {
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+  color: #ddd;
+}
+
+/* ==================== SÉLECTEURS ==================== */
+#stationSelectorContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 3rem;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+}
+
+#villeSelector,
+#stationSelector {
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  background: #2a2a2a;
+  color: #ffffff;
+  border: 1px solid #555;
+  border-radius: 6px;
+  width: 260px;
+  text-align: left;
+  transition: all 0.3s ease-in-out;
+  appearance: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* ==================== SÉLECTEURS AVEC CLIGNOTEMENT ==================== */
+#villeSelector.default-selection,
+#stationSelector.default-selection {
+  border: 2px solid #ff3333;
+  box-shadow: 0 0 10px #ff000055;
+  animation: blink-selector 1.5s infinite;
+}
+
+@keyframes blink-selector {
+  0%,
+  100% {
+    border-color: #ff3333;
+    box-shadow: 0 0 10px #ff000055;
+  }
+  50% {
+    border-color: #ff9999;
+    box-shadow: 0 0 15px #ff000099;
+  }
+}
+
+/* Style normal quand une valeur est sélectionnée */
+#villeSelector:not(.default-selection),
+#stationSelector:not(.default-selection) {
+  border: 1px solid #555;
+  box-shadow: none;
+  animation: none;
+}
+
+/* ==================== CONTENEUR CARBURANTS ==================== */
+.carburant-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 2rem auto 3rem;
+}
+
+.carburant,
+.rupture {
+  background: linear-gradient(160deg, #222, #333);
+  border-radius: 15px;
+  width: 260px;
+  padding: 1.8rem;
+  min-height: 145px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+}
+
+.carburant {
+  border: 2px solid #00ffcc;
+  box-shadow: 0 0 15px #00ffcc33;
+}
+
+.carburant:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 20px #00ffcc99;
+}
+
+.rupture {
+  border: 2px solid red;
+  box-shadow: 0 0 15px #ff000033;
+  animation: blink-border 1s infinite;
+  height: 140px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.rupture:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 20px #ff000099;
+}
+
+.type {
+  font-size: 1.6rem;
+  color: #ffd700;
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.rupture .type {
+  color: #ff5555;
+}
+
+.prix {
+  font-size: 2.6rem;
+  font-weight: bold;
+  margin-top: 0.6rem;
+  margin-bottom: 0.4rem;
+  color: #ffffff;
+}
+
+.rupture .message {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #ff3333;
+}
+
+.maj {
+  font-size: 0.8rem;
+  color: #aaaaaa;
+  margin-top: 1rem;
+}
+
+/* Clignotement de la bordure pour rupture */
+@keyframes blink-border {
+  0%,
+  100% {
+    border-color: red;
+    box-shadow: 0 0 15px #ff000033;
+  }
+  50% {
+    border-color: #ff9999;
+    box-shadow: 0 0 20px #ff000099;
+  }
+}
+
+/* ==================== PIED DE PAGE ==================== */
+.footer {
+  padding: 10px;
+  border-top: 1px solid #333;
+  font-size: 0.95rem;
+  color: #666;
+  background: #1a1a1a;
+  display: flex;
+  justify-content: center;
+}
+
+/* ==================== BOUTONS FLOTTANTS ANIMÉS ==================== */
+.floating-buttons {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column-reverse; /* Le bouton principal sera en bas */
+  align-items: flex-end;
+  gap: 10px;
+  z-index: 9999;
+}
+
+/* Masquer tous les boutons sauf le principal par défaut */
+.floating-buttons button:not(.main-button) {
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+.floating-buttons button {
+  background-color: rgba(128, 128, 128, 0.5);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  padding: 15px;
+  font-size: 24px;
+  cursor: pointer;
+  box-shadow: 1px 4px 6px rgba(0, 0, 0, 0.1);
+  height: 54px;
+  width: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.floating-buttons button.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.floating-buttons button:hover {
+  background-color: rgba(128, 128, 128, 0.8);
+  transform: scale(1.1);
+}
+
+.floating-buttons button.main-button {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  background-color: rgba(0, 255, 204, 0.7) !important;
+  z-index: 100;
+}
+
+.floating-buttons button.main-button:hover {
+  background-color: rgba(0, 255, 204, 0.9) !important;
+}
+
+/* Styles spécifiques pour chaque bouton */
+.favorite-button {
+  background-color: rgba(255, 215, 0, 0.5) !important;
+}
+
+.favorite-button:hover {
+  background-color: rgba(255, 215, 0, 0.8) !important;
+}
+
+.favorite-button.active {
+  background-color: rgba(255, 215, 0, 0.9) !important;
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+}
+
+.favorites-button {
+  background-color: rgba(0, 255, 204, 0.5) !important;
+}
+
+.favorites-button:hover {
+  background-color: rgba(0, 255, 204, 0.8) !important;
+}
+
+.map-button {
+  background-color: rgba(0, 128, 255, 0.5) !important;
+}
+
+.map-button:hover {
+  background-color: rgba(0, 128, 255, 0.8) !important;
+}
+
+.refresh-button {
+  background-color: rgba(128, 0, 255, 0.5) !important;
+}
+
+.refresh-button:hover {
+  background-color: rgba(128, 0, 255, 0.8) !important;
+}
+
+/* Animation pour le bouton principal */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(0, 255, 204, 0.7);
+  }
+  70% {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 10px rgba(0, 255, 204, 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(0, 255, 204, 0);
+  }
+}
+
+.floating-buttons button.main-button {
+  animation: pulse 2s infinite;
+}
+
+.floating-buttons button.main-button:hover {
+  animation: none;
+}
+
+/* ==================== MODAL FAVORIS ==================== */
+.favorites-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  z-index: 10000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.favorites-content {
+  background: linear-gradient(160deg, #222, #333);
+  border: 2px solid #00ffcc;
+  border-radius: 15px;
+  padding: 1.5rem;
+  width: 95vw;
+  max-width: 500px;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 0 20px #00ffcc99;
+  margin: auto;
+  box-sizing: border-box;
+  animation: fadeInScale 0.3s ease-out forwards;
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.favorites-content h2 {
+  color: #00ffcc;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.favorite-station {
+  background: #2a2a2a;
+  border: 1px solid #555;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.favorite-station:hover {
+  background: #333;
+  border-color: #00ffcc;
+  transform: translateX(5px);
+}
+
+.favorite-station .name {
+  font-weight: bold;
+  font-size: 1.2rem;
+  color: #fff;
+}
+
+.favorite-station .address {
+  font-size: 0.9rem;
+  color: #aaa;
+  margin-top: 0.3rem;
+}
+
+.no-favorites {
+  color: #aaa;
+  text-align: center;
+  font-style: italic;
+}
+
+.close-favorites {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  color: #aaa;
+  font-size: 1.8rem;
+  cursor: pointer;
+  transition: color 0.2s;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+}
+
+.close-favorites:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ==================== MESSAGES SYSTÈME ==================== */
+.system-message {
+  position: fixed;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: rgba(0, 255, 204, 0.9);
+  color: #1a1a1a;
+  padding: 1rem 2rem;
+  border-radius: 5px;
+  font-weight: bold;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  z-index: 10000;
+  transition: opacity 0.5s;
+}
+
+.system-message.error-message {
+  background-color: rgba(255, 173, 173, 0.95);
+  color: #5a1a1a;
+  box-shadow: 0 2px 12px rgba(255, 173, 173, 0.4);
+}
+
+/* ==================== MODAL CARTE ==================== */
+.map-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+}
+
+.map-content {
+  background: #1a1a1a;
+  border: 2px solid #0080ff;
+  border-radius: 12px;
+  padding: 1rem;
+  width: 95vw;
+  max-width: 800px;
+  max-height: 85vh;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 0 20px #0080ff99;
+}
+
+.close-map {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  color: #aaa;
+  cursor: pointer;
+  transition: color 0.2s;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.close-map:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Style pour les marqueurs personnalisés sur la carte */
+.custom-map-marker {
+  background: transparent !important;
+  border: none !important;
+}
+
+/* Popup par défaut (stations) */
+.leaflet-popup-content {
+  font-family: "Gotham", sans-serif;
+  margin: 12px;
+  white-space: normal !important;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+  max-width: 260px;
+  line-height: 1.4;
+}
+
+/* Popup spécifique pour la position utilisateur */
+.user-location-popup .leaflet-popup-content {
+  max-width: none !important;
+  min-width: 107px;
+  text-align: center;
+  font-weight: bold;
+  color: #00ffcc;
+}
+
+/* Titre + adresse */
+.popup-header {
+  margin-bottom: 10px;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.leaflet-popup-content b {
+  color: #000000;
+}
+
+.leaflet-popup-content-wrapper {
+  background: #1a1a1a;
+  color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 0 15px rgba(0, 255, 204, 0.3);
+}
+
+.leaflet-popup-tip {
+  background: #1a1a1a;
+}
+
+/* Ajustements pour le contenu de la carte */
+#map {
+  height: 75vh;
+  border-radius: 8px;
+}
+
+.map-content h2 {
+  margin-top: 0.5rem;
+  margin-bottom: 0.8rem;
+  font-size: 1.5rem;
+  color: #0080ff;
+}
+
+/* Bloc principal */
+.popup-container {
+  font-family: "Gotham", sans-serif;
+  font-size: 14px;
+  width: 260px !important;
+}
+
+/* Prix + logo alignés */
+.popup-prices-with-logo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+/* Liste des prix */
+.popup-prices {
+  flex: 1;
+}
+
+/* Style pour les carburants non disponibles */
+.fuel-unavailable {
+  color: #ff5555 !important;
+  font-weight: bold;
+  font-style: italic;
+}
+
+/* Assurer la cohérence des styles */
+.price-line {
+  font-size: 14px;
+  margin: 2px 0;
+  display: flex;
+  justify-content: flex-start;
+  gap: 4px;
+}
+
+.fuel-price {
+  font-weight: bold;
+}
+
+/* Logo aligné à droite */
+.popup-logo img {
+  height: 38px;
+  width: auto;
+  opacity: 0.9;
+  margin-right: 10px;
+}
+
+/* Pied du popup avec bouton */
+.popup-footer {
+  text-align: center;
+  margin-top: 8px;
+  display: flex;
+  gap: 8px; /* Espace entre les boutons */
+}
+
+/* Bouton sur toute la largeur */
+.popup-button {
+  display: block;
+  flex: 1; /* Les boutons prennent un espace égal */
+  background: #00ffcc;
+  color: #1a1a1a;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 0;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 12px; /* Texte légèrement plus petit pour s'adapter */
+}
+
+.popup-button:hover {
+  background: #00ccaa;
+}
+
+/* Bouton de navigation spécifique */
+.navigate-button {
+  background: #3388ff !important;
+}
+
+.navigate-button:hover {
+  background: #2a70cc !important;
+}
+
+.navigation-option .fa-w {
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  font-style: normal;
+}
+
+/* Ou utilisez une icône alternative si Waze n'est pas disponible */
+.navigation-option .fa-w:before {
+  content: "W";
+  font-weight: bold;
+}
+
+/* ==================== MODAL CHOIX NAVIGATION ==================== */
+.navigation-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  z-index: 10000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.navigation-content {
+  background: linear-gradient(160deg, #222, #333);
+  border: 2px solid #00ffcc;
+  border-radius: 15px;
+  padding: 1.5rem;
+  width: 95vw;
+  max-width: 400px;
+  box-shadow: 0 0 20px #00ffcc99;
+  margin: auto;
+  box-sizing: border-box;
+  animation: fadeInScale 0.3s ease-out forwards;
+}
+
+.navigation-content h2 {
+  color: #00ffcc;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  font-size: 1.5rem;
+}
+
+.navigation-options {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.navigation-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: #2a2a2a;
+  border: 1px solid #555;
+  border-radius: 8px;
+  padding: 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 1.1rem;
+  color: #fff;
+}
+
+.navigation-option:hover {
+  background: #333;
+  border-color: #00ffcc;
+  transform: scale(1.02);
+}
+
+.navigation-remember {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: #aaa;
+  font-size: 0.9rem;
+}
+
+.close-navigation {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  color: #aaa;
+  font-size: 1.8rem;
+  cursor: pointer;
+  transition: color 0.2s;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+}
+
+.close-navigation:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Bouton de navigation spécifique */
+.navigate-button {
+  background: #3388ff !important;
+}
+
+.navigate-button:hover {
+  background: #2a70cc !important;
+}
+
+/* Responsive pour le modal de navigation */
+@media (max-width: 768px) {
+  .navigation-content {
+    padding: 1.2rem;
+  }
+
+  .navigation-option {
+    padding: 0.8rem;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .navigation-content {
+    width: 90%;
+    padding: 1rem;
+  }
+
+  .navigation-content h2 {
+    font-size: 1.3rem;
+  }
+}
+
+/* ==================== BOUTON DE LOCALISATION ==================== */
+.leaflet-locate-control {
+  background: white;
+  border-radius: 4px;
+}
+
+.leaflet-locate-control a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  color: #1a1a1a;
+  text-decoration: none;
+}
+
+.leaflet-locate-control a:hover {
+  background-color: #f0f0f0;
+}
+
+/* ==================== MODAL SERVICES ==================== */
+.services-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  z-index: 10000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.services-content {
+  background: linear-gradient(160deg, #222, #333);
+  border: 2px solid #ff69b4;
+  border-radius: 15px;
+  padding: 1.5rem;
+  width: 95vw;
+  max-width: 700px;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 0 20px #ff69b499;
+  margin: auto;
+  box-sizing: border-box;
+  animation: fadeInScale 0.3s ease-out forwards;
+}
+
+.services-content h2 {
+  color: #ff69b4;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  font-size: 1.5rem;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.service-item {
+  background: #2a2a2a;
+  border: 1px solid #555;
+  border-radius: 10px;
+  padding: 1.2rem;
+  text-align: center;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+}
+
+.service-item:hover {
+  background: #333;
+  border-color: #00ffcc;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 255, 204, 0.2);
+}
+
+.service-icon {
+  font-size: 2.2rem;
+  color: #00ffcc;
+  margin-bottom: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 50px;
+}
+
+.service-name {
+  font-size: 0.85rem;
+  color: #fff;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+  text-align: center;
+  line-height: 1.3;
+  font-weight: 500;
+}
+
+.no-services {
+  color: #aaa;
+  text-align: center;
+  font-style: italic;
+  padding: 2rem;
+  font-size: 1.1rem;
+}
+
+.close-services {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: none;
+  border: none;
+  color: #aaa;
+  font-size: 1.8rem;
+  cursor: pointer;
+  transition: color 0.2s;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.close-services:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Style pour le bouton services dans les boutons flottants */
+.services-button {
+  background-color: rgba(255, 105, 180, 0.5) !important;
+}
+
+.services-button:hover {
+  background-color: rgba(255, 105, 180, 0.8) !important;
+}
+
+/* Animation d'entrée */
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ==================== BOUTON HORAIRES ==================== */
+.hours-button {
+  background-color: rgba(255, 165, 0, 0.5) !important;
+}
+
+.hours-button:hover {
+  background-color: rgba(255, 165, 0, 0.8) !important;
+}
+
+/* ==================== MODAL HORAIRES ==================== */
+.hours-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  z-index: 10000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.hours-content {
+  background: linear-gradient(160deg, #222, #333);
+  border: 2px solid #ffa500;
+  border-radius: 15px;
+  padding: 1.5rem;
+  width: 95vw;
+  max-width: 500px;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 0 20px #ffa50099;
+  margin: auto;
+  box-sizing: border-box;
+  animation: fadeInScale 0.3s ease-out forwards;
+}
+
+.hours-content h2 {
+  color: #ffa500;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  font-size: 1.5rem;
+}
+
+.hours-list {
+  text-align: left;
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+.hours-day {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #444;
+}
+
+.hours-day:last-child {
+  border-bottom: none;
+}
+
+.hours-day-name {
+  font-weight: bold;
+  color: #fff;
+  min-width: 100px;
+}
+
+.hours-day-time {
+  color: #00ffcc;
+  text-align: right;
+  flex: 1;
+}
+
+.hours-automate {
+  background: rgba(255, 165, 0, 0.2);
+  border: 1px solid #ffa500;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  text-align: center;
+  font-weight: bold;
+  color: #ffa500;
+}
+
+.no-hours {
+  color: #aaa;
+  text-align: center;
+  font-style: italic;
+  padding: 2rem;
+  font-size: 1.1rem;
+}
+
+.close-hours {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  color: #aaa;
+  font-size: 1.8rem;
+  cursor: pointer;
+  transition: color 0.2s;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.close-hours:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.hours-disclaimer {
+  background: rgba(255, 165, 0, 0.1);
+  border: 1px solid #ffa500;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-top: 1.5rem;
+  text-align: center;
+  color: #ffa500;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.hours-disclaimer small {
+  color: #ffa500;
+}
+
+/* ==================== RESPONSIVE ==================== */
+
+@media (max-width: 1024px) {
+  .carburant,
+  .rupture {
+    width: 45%;
+  }
+}
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2rem;
+  }
+
+  .station-info {
+    font-size: 1rem;
+  }
+
+  .carburant,
+  .rupture {
+    width: 80%;
+    padding: 1.2rem;
+  }
+
+  .type {
+    font-size: 1.2rem;
+  }
+
+  .prix {
+    font-size: 2.5rem;
+  }
+
+  .rupture .message {
+    font-size: 1.3rem;
+  }
+
+  .maj {
+    font-size: 0.9rem;
+  }
+
+  .footer {
+    font-size: 0.75rem;
+  }
+
+  .favorites-content {
+    padding: 1.2rem;
+    max-height: 85vh;
+  }
+
+  .favorite-station {
+    padding: 0.8rem;
+  }
+
+  .favorites-content h2 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+  }
+
+  .map-content {
+    padding: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .carburant,
+  .rupture {
+    width: 80%;
+  }
+
+  .type,
+  .rupture .type {
+    font-size: 1.2rem;
+  }
+
+  .prix {
+    font-size: 2.5rem;
+  }
+
+  .rupture .message {
+    font-size: 1.6rem;
+  }
+
+  .maj {
+    font-size: 0.85rem;
+  }
+
+  .footer {
+    font-size: 0.75rem;
+  }
+
+  .favorites-content {
+    width: 90%;
+    padding: 1rem;
+  }
+
+  .map-content {
+    width: 90%;
+    padding: 0.5rem;
+  }
+}
+
+/*  Ajustements supplémentaires des boutons flottants sur petit mobile 
+ 
+.floating-buttons {
+  bottom: 15px;
+  right: 15px;
+}
+
+.floating-buttons button {
+  height: 45px;
+  width: 45px;
+  padding: 10px;
+  font-size: 18px;
+} */
+
+/* Animation supplémentaire pour le bouton principal */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(0, 255, 204, 0.7);
+  }
+  70% {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 10px rgba(0, 255, 204, 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(0, 255, 204, 0);
+  }
+}
+
+.floating-buttons button.main-button {
+  animation: pulse 2s infinite;
+}
+
+.floating-buttons button.main-button:hover {
+  animation: none;
+}
