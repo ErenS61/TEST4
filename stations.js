@@ -74,5 +74,8 @@ const stationsParVille = {
   ],
   "Wittelsheim": [
     { id: "68310001", nom: "Super U Wittelsheim", logo: "Logo/Super U.png" }
+  ],
+  "Cernay": [
+    { id: "68703001", nom: "E.Leclerc Cernay", logo: "Logo/E.Leclerc.png" }
   ]
 };
