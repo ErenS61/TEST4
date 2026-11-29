@@ -637,7 +637,33 @@
    *  Une seule requête (par lots de 50) au lieu d'une requête par station
    * =================================================================== */
 
-  const MAP_FIELDS = "id,geom,adresse,ville,gazole_prix,e10_prix";
+  const MAP_FIELDS =
+    "id,geom,adresse,ville,gazole_prix,e10_prix,carburants_indisponibles,carburants_rupture_temporaire";
+
+  // Couleurs des marqueurs (identiques dans la légende)
+  const MAP_STATUS = {
+    ok: { color: "#00ffcc", label: "Gazole et SP95-E10 disponibles" },
+    partial: { color: "#ff9800", label: "Un des deux carburants en rupture" },
+    out: { color: "#ff3b3b", label: "Gazole et SP95-E10 en rupture" }
+  };
+
+  // Un carburant est disponible s'il a un prix et n'est ni en rupture ni indisponible
+  // (même règle que le texte "Indisponible" de la bulle)
+  function isFuelAvailable(record, champ) {
+    const alias = CARBURANTS[champ].alias;
+    const price = record[champ];
+    const ruptures = record.carburants_rupture_temporaire || [];
+    const indisponibles = record.carburants_indisponibles || [];
+    return price !== null && price !== undefined && !ruptures.includes(alias) && !indisponibles.includes(alias);
+  }
+
+  // Statut de la station pour la couleur du marqueur (gazole + SP95-E10)
+  function getStationStatus(record) {
+    const missing = ["gazole_prix", "e10_prix"].filter((champ) => !isFuelAvailable(record, champ)).length;
+    if (missing === 0) return MAP_STATUS.ok;
+    if (missing === 1) return MAP_STATUS.partial;
+    return MAP_STATUS.out;
+  }
 
   async function fetchStationBatch(ids) {
     const quote = (id) => `"${id}"`;
@@ -700,10 +726,10 @@
     return records;
   }
 
-  function buildPriceLine(label, price) {
+  function buildPriceLine(label, price, available) {
     const line = el("div", "price-line");
     line.append(`${label} : `);
-    const hasPrice = price !== null && price !== undefined;
+    const hasPrice = available && price !== null && price !== undefined;
     line.appendChild(
       el("span", hasPrice ? "fuel-price" : "fuel-unavailable", hasPrice ? `${Number(price).toFixed(3)} €` : "Indisponible")
     );
@@ -720,8 +746,8 @@
 
     const pricesWithLogo = el("div", "popup-prices-with-logo");
     const prices = el("div", "popup-prices");
-    prices.appendChild(buildPriceLine("Gazole", record.gazole_prix));
-    prices.appendChild(buildPriceLine("SP95-E10", record.e10_prix));
+    prices.appendChild(buildPriceLine("Gazole", record.gazole_prix, isFuelAvailable(record, "gazole_prix")));
+    prices.appendChild(buildPriceLine("SP95-E10", record.e10_prix, isFuelAvailable(record, "e10_prix")));
     pricesWithLogo.appendChild(prices);
 
     if (station.logo) {
@@ -746,6 +772,28 @@
     return container;
   }
 
+  // Petite légende en haut à droite de la carte
+  function addMapLegend(map) {
+    const legend = L.control({ position: "topright" });
+    legend.onAdd = function () {
+      const box = L.DomUtil.create("div", "map-legend");
+      box.style.cssText =
+        "background:rgba(26,26,26,0.92);color:#fff;border:1px solid #0080ff;border-radius:8px;" +
+        "padding:6px 9px;font-size:12px;line-height:1.5;box-shadow:0 0 8px rgba(0,0,0,0.5);";
+      Object.values(MAP_STATUS).forEach(({ color, label }) => {
+        const row = el("div");
+        row.style.cssText = "display:flex;align-items:center;gap:6px;white-space:nowrap;";
+        const dot = el("span");
+        dot.style.cssText = `display:inline-block;width:12px;height:12px;border-radius:50%;border:1.5px solid #fff;background:${color};flex-shrink:0;`;
+        row.append(dot, label);
+        box.appendChild(row);
+      });
+      L.DomEvent.disableClickPropagation(box);
+      return box;
+    };
+    legend.addTo(map);
+  }
+
   function addStationMarkers(map, records) {
     let count = 0;
 
@@ -757,9 +805,10 @@
         return;
       }
 
+      const status = getStationStatus(record);
       const customIcon = L.divIcon({
         className: "custom-map-marker",
-        html: `<div style="background-color:#00ffcc; width:24px; height:24px; border-radius:50%; border:2px solid white; display:flex; align-items:center; justify-content:center; box-shadow:0 0 10px rgba(0,0,0,0.5)">
+        html: `<div style="background-color:${status.color}; width:24px; height:24px; border-radius:50%; border:2px solid white; display:flex; align-items:center; justify-content:center; box-shadow:0 0 10px rgba(0,0,0,0.5)">
                  <i class="fa-solid fa-gas-pump" style="color:#1a1a1a; font-size:12px"></i>
                </div>`,
         iconSize: [24, 24],
@@ -866,6 +915,7 @@
       return div;
     };
     locateControl.addTo(map);
+    addMapLegend(map);
 
     locateUser();
 
