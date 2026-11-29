@@ -643,8 +643,8 @@
   // Couleurs des marqueurs (identiques dans la légende)
   const MAP_STATUS = {
     ok: { color: "#00ffcc", label: "Gazole et SP95-E10 disponibles" },
-    partial: { color: "#ff9800", label: "Un des deux carburants en rupture" },
-    out: { color: "#ff3b3b", label: "Gazole et SP95-E10 en rupture" }
+    partial: { color: "#ffb347", label: "Un des deux carburants en rupture" },
+    out: { color: "#ff7b7b", label: "Gazole et SP95-E10 en rupture" }
   };
 
   // Un carburant est disponible s'il a un prix et n'est ni en rupture ni indisponible
